@@ -129,7 +129,11 @@ async function registerUser(event) {
 
   const email = $("email")?.value.trim().toLowerCase();
   const referralCode = $("referralCode")?.value.trim().toLowerCase() || "";
-  const captchaToken = window.turnstile?.getResponse?.() || "";
+  const captchaToken =
+    document.querySelector('input[name="cf-turnstile-response"]')?.value ||
+    window.turnstile?.getResponse?.("turnstileWidget") ||
+    window.turnstile?.getResponse?.() ||
+    "";
 
   if (!email) {
     showMessage("Please enter your email.");
