@@ -11,6 +11,9 @@ const $ = (id) => document.getElementById(id);
 
 let isRegistering = false;
 let isClaiming = false;
+let turnstileToken = "";
+window.onTurnstileSuccess = (token) => { turnstileToken = token; };
+window.onTurnstileExpired = () => { turnstileToken = ""; };
 
 /* =========================================
    MESSAGE & SECTIONS
@@ -130,6 +133,12 @@ async function registerUser(event) {
   const email = $("email")?.value.trim().toLowerCase();
   const referralCode = $("referralCode")?.value.trim().toLowerCase() || "";
   const captchaToken =
+     const captchaToken =
+  turnstileToken ||
+  document.querySelector('input[name="cf-turnstile-response"]')?.value ||
+  window.turnstile?.getResponse?.("turnstileWidget") ||
+  window.turnstile?.getResponse?.() ||
+  "";
     document.querySelector('input[name="cf-turnstile-response"]')?.value ||
     window.turnstile?.getResponse?.("turnstileWidget") ||
     window.turnstile?.getResponse?.() ||
