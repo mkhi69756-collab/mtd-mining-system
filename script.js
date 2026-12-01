@@ -238,7 +238,6 @@ async function refreshProfile(keepMessage = false) {
       showSection("registerSection");
     }
 
-    // Do not show "User not found" as an error on initial load for new users
     if (!keepMessage && error.status !== 404) {
       showMessage(error.message);
     }
